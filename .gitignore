@@ -1,0 +1,16 @@
+# Obsidian state (evita conflictos entre dispositivos/agentes)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Secretos: NUNCA subir credenciales a la bóveda
+.env
+.env.*
+*.pem
+*.key
+*.credentials*
