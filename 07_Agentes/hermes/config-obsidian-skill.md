@@ -12,3 +12,7 @@ En tu instalación de **Hermes Agent Canary** (`v0.23.6`), `HERMES_HOME` vive en
 3. **Skills disponibles en Hermes:**
    - Skill oficial: `C:\Users\USUARIO\AppData\Local\hermes\skills\note-taking\obsidian\SKILL.md`
    - Skill de rutinas compartidas: `C:\Users\USUARIO\AppData\Local\hermes\skills\note-taking\obsidian-shared-memory\SKILL.md`
+4. **Proveedor LiteLLM local (`http://127.0.0.1:4000/v1`):**
+   - Archivo: `C:\Users\USUARIO\AppData\Local\hermes\config.yaml`
+   - Modelo por defecto: `gemini-flash` (`provider: custom`, `api_key: "${LITELLM_MASTER_KEY}"`)
+   - Aliases disponibles con `/model`: `little-flash`, `little-lite`, `little-pro`, `little-deepseek`, `little-r1`, `little-llama`, `little-codestral`.
