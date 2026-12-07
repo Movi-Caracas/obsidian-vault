@@ -1,10 +1,16 @@
-# Little LLM (LiteLLM Local / Agentes Ligeros) — Guía y System Prompt
+# Little LLM (LiteLLM Local `http://127.0.0.1:4000/v1`) — Configuración Conectada
 
-En tu configuración de DeepSeek Harness (`C:\Users\USUARIO\.dsh\profiles\desktop\cordis.patch.yml`), tienes activo el proveedor `litellm-local` en `http://127.0.0.1:4000/v1`. Esta plantilla sirve tanto para modelos ligeros vía LiteLLM como para cualquier cliente/script local llamado **Little LLM**.
+Todos tus clientes locales sobre el proxy **LiteLLM** (`http://127.0.0.1:4000/v1`) ya están enlazados a esta bóveda:
 
-## System Prompt / Archivo `.md` recomendado para Little LLM
+1. **OpenCode (`sambanova-local` -> `http://localhost:4000/v1`):**
+   - Regla global: `C:\Users\USUARIO\.config\opencode\AGENTS.md` (firma como `agente: Little LLM`).
+   - Instrucción declarada en `C:\Users\USUARIO\.config\opencode\opencode.json` -> `instructions: ["C:/Users/USUARIO/Documents/ObsidianVault/protocolo.md"]`.
+2. **Hermes Agent Canary (`http://127.0.0.1:4000/v1`):**
+   - Modelo base `gemini-flash` + aliases ligeros `/model little-lite` (`gemini-flash-lite`), `/model little-deepseek`, etc.
+3. **DeepSeek Harness (`litellm-local` en `cordis.patch.yml`):**
+   - Enlazado vía `C:\Users\USUARIO\.dsh\AGENTS.md` y los `AGENTS.md` de los repositorios en `Documents\GitHub\`.
 
-Copia este bloque en el archivo de instrucciones `.md` o `system_prompt` de tu cliente Little LLM:
+## System Prompt de referencia (por si añades un cliente adicional)
 
 ```markdown
 # Regla de Memoria Compartida — Little LLM
@@ -14,8 +20,3 @@ Copia este bloque en el archivo de instrucciones `.md` o `system_prompt` de tu c
 - **Ahorro de tokens**: lee y escribe solo resúmenes breves en Markdown; nunca vuelques chats completos.
 - **Al finalizar una jornada/tarea**: añade tu bloque en `05_Diario/YYYY-MM-DD.md` con: Trabajo realizado, Aprendizajes, Decisiones y Pendientes.
 ```
-
-## Tareas ideales para Little LLM
-- Generar el **Resumen de la Mañana** (5 puntos clave) usando `07_Agentes/plantillas/resumen-manana.md`.
-- Clasificar notas rápidas desde `00_Bandeja_de_Entrada/` hacia `01_Proyectos/`, `02_Areas/` o `03_Recursos/`.
-- Ejecutar la **Compresión Semanal** de 7 días de diarios.
