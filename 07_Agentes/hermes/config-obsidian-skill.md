@@ -12,7 +12,6 @@ En tu instalación de **Hermes Agent Canary** (`v0.23.6`), `HERMES_HOME` vive en
 3. **Skills disponibles en Hermes:**
    - Skill oficial: `C:\Users\USUARIO\AppData\Local\hermes\skills\note-taking\obsidian\SKILL.md`
    - Skill de rutinas compartidas: `C:\Users\USUARIO\AppData\Local\hermes\skills\note-taking\obsidian-shared-memory\SKILL.md`
-4. **Proveedor LiteLLM local (`http://127.0.0.1:4000/v1`):**
-   - Archivo: `C:\Users\USUARIO\AppData\Local\hermes\config.yaml`
-   - Modelo por defecto: `gemini-flash-lite` (`provider: custom`, `api_key: "${LITELLM_MASTER_KEY}"`) — actualizado desde `gemini-flash` porque `gemini/gemini-2.5-flash` devolvió 404 en Google AI.
-   - Aliases disponibles con `/model`: `little-flash`, `little-lite`, `little-pro`, `little-deepseek`, `little-r1`, `little-llama`, `little-codestral`.
+4. **Proveedor de modelos en `C:\Users\USUARIO\AppData\Local\hermes\config.yaml`:**
+   - **Principal (programación ardua):** `provider: deepseek`, `default: deepseek-v4-pro` (API nativa de DeepSeek con soporte V4 `thinking` y `deepseek-flash` como fallback/auxiliar).
+   - **Aliases `/model`:** `pro-code` (`deepseek/deepseek-v4-pro`), `fast-code` (`deepseek/deepseek-flash`), `little-lite` (`gemini-flash-lite` vía LiteLLM `http://127.0.0.1:4000/v1`), además de los aliases `little-*` del proxy LiteLLM.
