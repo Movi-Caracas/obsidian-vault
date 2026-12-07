@@ -14,5 +14,5 @@ En tu instalación de **Hermes Agent Canary** (`v0.23.6`), `HERMES_HOME` vive en
    - Skill de rutinas compartidas: `C:\Users\USUARIO\AppData\Local\hermes\skills\note-taking\obsidian-shared-memory\SKILL.md`
 4. **Proveedor LiteLLM local (`http://127.0.0.1:4000/v1`):**
    - Archivo: `C:\Users\USUARIO\AppData\Local\hermes\config.yaml`
-   - Modelo por defecto: `gemini-flash` (`provider: custom`, `api_key: "${LITELLM_MASTER_KEY}"`)
+   - Modelo por defecto: `gemini-flash-lite` (`provider: custom`, `api_key: "${LITELLM_MASTER_KEY}"`) — actualizado desde `gemini-flash` porque `gemini/gemini-2.5-flash` devolvió 404 en Google AI.
    - Aliases disponibles con `/model`: `little-flash`, `little-lite`, `little-pro`, `little-deepseek`, `little-r1`, `little-llama`, `little-codestral`.
