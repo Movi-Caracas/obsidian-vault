@@ -70,6 +70,25 @@ Hermes solo alcanza modelos que tienen alias en `config.yaml` (los alias llevan 
 
 ---
 
+## Verificado end-to-end en Hermes (2026-12-08 22:35)
+
+Los 4 alias nuevos se probaron con `hermes chat -m <alias> -q "OK" --oneshot`:
+
+| Alias | Resultado |
+|-------|-----------|
+| `little-lite` | ✅ OK |
+| `little-groq` | ✅ OK (vía fallback) |
+| `little-groq20` | ✅ OK |
+| `little-gemma` | ✅ OK |
+| `little-or-gemma` | ✅ OK |
+| `little-36` | ✅ OK |
+
+### Límite importante de Groq en Hermes
+El tier gratuito de Groq tiene **8k TPM** por modelo, y el prompt de sistema de Hermes ronda los **10k tokens** → devuelve `413/429` (*"Request too large... Limit 8000, Requested 10015"*).
+Por eso se añadieron cadenas de fallback para **todos** los grupos en `router_settings.fallbacks`, y `little-groq` termina sirviendo `gemini-flash-lite` cuando el prompt es grande.
+
+**Consecuencia práctica:** Groq es el mejor para llamadas directas a la API (prompts pequeños, DSH), no como modelo de chat de Hermes. Para chat de Hermes el caballo de batalla real es `little-lite` (`gemini-flash-lite`, 1M contexto).
+
 ## Dónde se registran los modelos (4 capas)
 
 | Capa | Archivo | Contenido |
