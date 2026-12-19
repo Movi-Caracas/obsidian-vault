@@ -1,11 +1,13 @@
-# Hermes (Nous Research) — Conectado a la Bóveda de Obsidian
+# Hermes (Nous Research) — Configuración de referencia
 
-## Archivos configurados en este equipo (`HERMES_HOME`)
+> Esta es la configuración de la PC anterior; Hermes no está instalado en el equipo actual.
+
+## Configuración anotada de la PC anterior (`HERMES_HOME`)
 En tu instalación de **Hermes Agent Canary** (`v0.23.6`), `HERMES_HOME` vive en `C:\Users\USUARIO\AppData\Local\hermes`:
 
 1. **Variable de entorno de la skill oficial `obsidian`:**
    - Archivo: `C:\Users\USUARIO\AppData\Local\hermes\.env`
-   - Valor configurado: `OBSIDIAN_VAULT_PATH=C:/Users/USUARIO/Documents/ObsidianVault`
+   - Valor previsto en este equipo: `OBSIDIAN_VAULT_PATH=C:/Users/usuario/Documents/obsidian-vault-1`
 2. **Identidad y regla de arranque (`SOUL.md`):**
    - Archivo: `C:\Users\USUARIO\AppData\Local\hermes\SOUL.md`
    - Añadida la directiva *"Read the vault before starting"* apuntando a `protocolo.md`, `06_Recuerdos/` y los últimos 3 días de `05_Diario/`, firmando como `agente: Hermes`.

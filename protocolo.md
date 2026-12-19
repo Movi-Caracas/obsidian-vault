@@ -1,7 +1,7 @@
 ---
 tipo: protocolo
 version: 1.0
-ultima_actualizacion: 2026-12-06
+ultima_actualizacion: 2026-12-19
 orquestador: Antigravity
 agentes:
   - Antigravity
@@ -12,7 +12,7 @@ agentes:
 
 # Protocolo de Memoria Compartida (Fuente Única de Verdad)
 
-**Ruta oficial de la bóveda:** `C:\Users\USUARIO\Documents\ObsidianVault`
+**Ruta oficial de la bóveda:** `C:\Users\usuario\Documents\obsidian-vault-1`
 
 > **Regla #0 — Lee la bóveda antes de empezar:**
 > Todo agente (`Antigravity`, `DeepSeek Harness`, `Little LLM`, `Hermes`) debe consultar `protocolo.md`, revisar `06_Recuerdos/` relevantes y leer los **últimos 3 días** en `05_Diario/` antes de ejecutar una tarea nueva o tomar decisiones de arquitectura.

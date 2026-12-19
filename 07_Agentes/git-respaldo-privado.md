@@ -1,17 +1,18 @@
-# Respaldo Privado en GitHub para ObsidianVault
+# Respaldo Privado en GitHub para Obsidian
 
-La bóveda en `C:\Users\USUARIO\Documents\ObsidianVault` ya está versionada localmente con Git (`master`) y tiene `.gitignore` configurado para excluir secretos y estado local de Obsidian.
+La bóveda en `C:\Users\usuario\Documents\obsidian-vault-1` está versionada con Git (`master`) y enlazada al repositorio privado `Movi-Caracas/obsidian-vault`. El `.gitignore` excluye secretos y estado local de Obsidian.
 
-## Cómo crear el repo privado y enlazar `origin` en 2 pasos
+## Sincronizar la bóveda en este equipo
 
-1. **Inicia sesión en GitHub CLI** (solo la primera vez, abre tu navegador para autorizar tu cuenta `Movi-Caracas`):
+1. Comprueba que GitHub CLI siga autorizado:
    ```powershell
-   gh auth login --web --git-protocol https
+   gh auth status
    ```
-2. **Crea el repositorio privado y sube la rama `master` como `origin`:**
+2. Actualiza la rama local:
    ```powershell
-   cd C:\Users\USUARIO\Documents\ObsidianVault
-   gh repo create obsidian-vault --private --source . --remote origin --push
+   cd C:\Users\usuario\Documents\obsidian-vault-1
+   git pull --ff-only origin master
+   git status -sb
    ```
 
-A partir de ese momento, cualquier agente (o tú manualmente) podrá sincronizar la bóveda con `git push`.
+Antes de publicar notas, revisa `git status` y añade solo los archivos Markdown que quieras sincronizar. Nunca subas API keys, `.env`, contraseñas ni tokens.
