@@ -14,7 +14,15 @@ tags: [proyecto, routapp, movilidad, railway, supabase]
 ## Resumen
 Monorepo de integración (`apps/routapp/` Vite + React, `services/gateway/` Express, `packages/shared/`) para módulos Parada / Tótem y Sistema / Movilidad (`/sistema`), con Supabase y despliegue en Railway (`lucid-ambition`).
 
-## Estado y pendientes conocidos (2026-12-07)
-- [x] Unificar mapa en `UnifiedCaracasMap` para `/parada` y `/sistema`, pasar SonarCloud Quality Gate (`OK` en `6748ecf`) y desplegar en Railway (`rutapp-web` `6748ecf` y `rutapp-gateway` `1d843f2` en `SUCCESS`).
-- [ ] Verificar `/api/routes/consolidated/:code` en producción.
-- [ ] Revisar `docs/AUDITORIA_BUGS_ESTADO_REAL.md` antes de nuevos fixes.
+> [!danger] 🔴 CRÍTICO — Bloqueador de seguridad activo en producción (2026-12-20)
+> Las cuentas demo con contraseñas hardcodeadas **siguen activas en Railway** (`admin@rutapp.ve` inicia sesión con `rol: admin`). **No desplegar / corregir antes de continuar.**
+> Detalle completo, `archivo:línea` y plan de acción: [[2026-12-20_routapp-auditoria-seguridad-critica]].
+
+## Estado y pendientes conocidos
+- [x] (2026-12-07) Unificar mapa en `UnifiedCaracasMap` para `/parada` y `/sistema`, pasar SonarCloud Quality Gate (`OK` en `6748ecf`) y desplegar en Railway.
+- [x] (2026-12-20) Bugs Laura en Movilidad (`BUG-11/17/24`), idioma real (`BUG-20`), voz (`BUG-02`) y GPS→`here` (`BUG-16`) **resueltos** en `main`.
+- [x] (2026-12-20) `tsc --noEmit`, `build`, `verify` (25/25) y SonarCloud Quality Gate **Passed**.
+- [x] (2026-12-20) `/api/routes/consolidated/:code` verificado en producción (200, GeoJSON válido).
+- [ ] 🔴 **AUTH-01**: eliminar cuentas demo de Supabase producción + `RUTAPP_DEMO_AUTH=false`.
+- [ ] 🔴 **AUTH-02**: validación de variables de entorno al arranque (fail-fast).
+- [ ] Contraste geometría vs Supabase `routes_geojson` (requiere MCP `supabase`).
