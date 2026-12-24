@@ -18,6 +18,9 @@ Monorepo de integración (`apps/routapp/` Vite + React, `services/gateway/` Expr
 > Las cuentas demo con contraseñas hardcodeadas **siguen activas en Railway** (`admin@rutapp.ve` inicia sesión con `rol: admin`). **No desplegar / corregir antes de continuar.**
 > Detalle completo, `archivo:línea` y plan de acción: [[2026-12-20_routapp-auditoria-seguridad-critica]].
 
+> [!todo] ✅ Cronograma de trabajo paso a paso subido (2026-12-24)
+> El plan de ejecución ordenado (Pasos 1–9, con bloqueadores críticos primero) está en: [[RoutApp-Integracion-Cronograma-Trabajo]].
+
 ## Estado y pendientes conocidos
 - [x] (2026-12-07) Unificar mapa en `UnifiedCaracasMap` para `/parada` y `/sistema`, pasar SonarCloud Quality Gate (`OK` en `6748ecf`) y desplegar en Railway.
 - [x] (2026-12-20) Bugs Laura en Movilidad (`BUG-11/17/24`), idioma real (`BUG-20`), voz (`BUG-02`) y GPS→`here` (`BUG-16`) **resueltos** en `main`.
